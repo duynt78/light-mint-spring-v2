@@ -1,6 +1,7 @@
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import {
   BookOpen,
+  Boxes,
   Briefcase,
   Building2,
   Clapperboard,
@@ -76,6 +77,7 @@ const GROUPS = [
       { to: "/nation", label: "Nation", icon: Flag },
       { to: "/novel", label: "Viết tiểu thuyết", icon: PenLine },
       { to: "/cong-ty", label: "Quản lí công ty", icon: Briefcase },
+      { to: "/tong-hop", label: "Tổng hợp", icon: Boxes },
     ],
   },
   {

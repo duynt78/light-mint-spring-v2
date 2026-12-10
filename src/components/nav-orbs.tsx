@@ -21,6 +21,7 @@ const ITEMS = [
   { to: "/nation", label: "Nation", hue: 18 },
   { to: "/novel", label: "Viết tiểu thuyết", hue: 330 },
   { to: "/cong-ty", label: "Quản lí công ty", hue: 222 },
+  { to: "/tong-hop", label: "Tổng hợp", hue: 300 },
   { to: "/tuvi", label: "Tử vi", hue: 286 },
   { to: "/ketnoi", label: "Trồng cây nhớ người", hue: 190 },
   { to: "/chua", label: "Đi Chùa", hue: 92 },

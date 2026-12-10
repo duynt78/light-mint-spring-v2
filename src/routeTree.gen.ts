@@ -38,6 +38,7 @@ import { Route as PlatformRouteImport } from './routes/platform'
 import { Route as PortfolioRouteImport } from './routes/portfolio'
 import { Route as SanAirdropRouteImport } from './routes/san-airdrop'
 import { Route as StocksRouteImport } from './routes/stocks'
+import { Route as TongHopRouteImport } from './routes/tong-hop'
 import { Route as ToolaiRouteImport } from './routes/toolai'
 import { Route as TradeRouteImport } from './routes/trade'
 import { Route as TuviRouteImport } from './routes/tuvi'
@@ -187,6 +188,11 @@ const StocksRoute = StocksRouteImport.update({
   path: '/stocks',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TongHopRoute = TongHopRouteImport.update({
+  id: '/tong-hop',
+  path: '/tong-hop',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ToolaiRoute = ToolaiRouteImport.update({
   id: '/toolai',
   path: '/toolai',
@@ -233,6 +239,7 @@ export interface FileRoutesByFullPath {
   '/portfolio': typeof PortfolioRoute
   '/san-airdrop': typeof SanAirdropRoute
   '/stocks': typeof StocksRoute
+  '/tong-hop': typeof TongHopRoute
   '/toolai': typeof ToolaiRoute
   '/trade': typeof TradeRoute
   '/tuvi': typeof TuviRoute
@@ -267,6 +274,7 @@ export interface FileRoutesByTo {
   '/portfolio': typeof PortfolioRoute
   '/san-airdrop': typeof SanAirdropRoute
   '/stocks': typeof StocksRoute
+  '/tong-hop': typeof TongHopRoute
   '/toolai': typeof ToolaiRoute
   '/trade': typeof TradeRoute
   '/tuvi': typeof TuviRoute
@@ -302,6 +310,7 @@ export interface FileRoutesById {
   '/portfolio': typeof PortfolioRoute
   '/san-airdrop': typeof SanAirdropRoute
   '/stocks': typeof StocksRoute
+  '/tong-hop': typeof TongHopRoute
   '/toolai': typeof ToolaiRoute
   '/trade': typeof TradeRoute
   '/tuvi': typeof TuviRoute
@@ -338,6 +347,7 @@ export interface FileRouteTypes {
     | '/portfolio'
     | '/san-airdrop'
     | '/stocks'
+    | '/tong-hop'
     | '/toolai'
     | '/trade'
     | '/tuvi'
@@ -372,6 +382,7 @@ export interface FileRouteTypes {
     | '/portfolio'
     | '/san-airdrop'
     | '/stocks'
+    | '/tong-hop'
     | '/toolai'
     | '/trade'
     | '/tuvi'
@@ -406,6 +417,7 @@ export interface FileRouteTypes {
     | '/portfolio'
     | '/san-airdrop'
     | '/stocks'
+    | '/tong-hop'
     | '/toolai'
     | '/trade'
     | '/tuvi'
@@ -441,6 +453,7 @@ export interface RootRouteChildren {
   PortfolioRoute: typeof PortfolioRoute
   SanAirdropRoute: typeof SanAirdropRoute
   StocksRoute: typeof StocksRoute
+  TongHopRoute: typeof TongHopRoute
   ToolaiRoute: typeof ToolaiRoute
   TradeRoute: typeof TradeRoute
   TuviRoute: typeof TuviRoute
@@ -651,6 +664,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StocksRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/tong-hop': {
+      id: '/tong-hop'
+      path: '/tong-hop'
+      fullPath: '/tong-hop'
+      preLoaderRoute: typeof TongHopRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/toolai': {
       id: '/toolai'
       path: '/toolai'
@@ -705,6 +725,7 @@ const rootRouteChildren: RootRouteChildren = {
   PortfolioRoute: PortfolioRoute,
   SanAirdropRoute: SanAirdropRoute,
   StocksRoute: StocksRoute,
+  TongHopRoute: TongHopRoute,
   ToolaiRoute: ToolaiRoute,
   TradeRoute: TradeRoute,
   TuviRoute: TuviRoute,
