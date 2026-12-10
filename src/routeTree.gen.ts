@@ -15,6 +15,7 @@ import { Route as BotRouteImport } from './routes/bot'
 import { Route as ChatRouteImport } from './routes/chat'
 import { Route as ChuaRouteImport } from './routes/chua'
 import { Route as CoinRouteImport } from './routes/coin'
+import { Route as CongTyRouteImport } from './routes/cong-ty'
 import { Route as ConnectRouteImport } from './routes/connect'
 import { Route as ConvertRouteImport } from './routes/convert'
 import { Route as CreateRouteImport } from './routes/create'
@@ -30,10 +31,12 @@ import { Route as LinksRouteImport } from './routes/links'
 import { Route as MarketRouteImport } from './routes/market'
 import { Route as NationRouteImport } from './routes/nation'
 import { Route as NewsRouteImport } from './routes/news'
+import { Route as NhaTroRouteImport } from './routes/nha-tro'
 import { Route as NovelRouteImport } from './routes/novel'
 import { Route as PickRouteImport } from './routes/pick'
 import { Route as PlatformRouteImport } from './routes/platform'
 import { Route as PortfolioRouteImport } from './routes/portfolio'
+import { Route as SanAirdropRouteImport } from './routes/san-airdrop'
 import { Route as StocksRouteImport } from './routes/stocks'
 import { Route as ToolaiRouteImport } from './routes/toolai'
 import { Route as TradeRouteImport } from './routes/trade'
@@ -67,6 +70,11 @@ const ChuaRoute = ChuaRouteImport.update({
 const CoinRoute = CoinRouteImport.update({
   id: '/coin',
   path: '/coin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CongTyRoute = CongTyRouteImport.update({
+  id: '/cong-ty',
+  path: '/cong-ty',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ConnectRoute = ConnectRouteImport.update({
@@ -144,6 +152,11 @@ const NewsRoute = NewsRouteImport.update({
   path: '/news',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NhaTroRoute = NhaTroRouteImport.update({
+  id: '/nha-tro',
+  path: '/nha-tro',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const NovelRoute = NovelRouteImport.update({
   id: '/novel',
   path: '/novel',
@@ -162,6 +175,11 @@ const PlatformRoute = PlatformRouteImport.update({
 const PortfolioRoute = PortfolioRouteImport.update({
   id: '/portfolio',
   path: '/portfolio',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SanAirdropRoute = SanAirdropRouteImport.update({
+  id: '/san-airdrop',
+  path: '/san-airdrop',
   getParentRoute: () => rootRouteImport,
 } as any)
 const StocksRoute = StocksRouteImport.update({
@@ -192,6 +210,7 @@ export interface FileRoutesByFullPath {
   '/chat': typeof ChatRoute
   '/chua': typeof ChuaRoute
   '/coin': typeof CoinRoute
+  '/cong-ty': typeof CongTyRoute
   '/connect': typeof ConnectRoute
   '/convert': typeof ConvertRoute
   '/create': typeof CreateRoute
@@ -207,10 +226,12 @@ export interface FileRoutesByFullPath {
   '/market': typeof MarketRoute
   '/nation': typeof NationRoute
   '/news': typeof NewsRoute
+  '/nha-tro': typeof NhaTroRoute
   '/novel': typeof NovelRoute
   '/pick': typeof PickRoute
   '/platform': typeof PlatformRoute
   '/portfolio': typeof PortfolioRoute
+  '/san-airdrop': typeof SanAirdropRoute
   '/stocks': typeof StocksRoute
   '/toolai': typeof ToolaiRoute
   '/trade': typeof TradeRoute
@@ -223,6 +244,7 @@ export interface FileRoutesByTo {
   '/chat': typeof ChatRoute
   '/chua': typeof ChuaRoute
   '/coin': typeof CoinRoute
+  '/cong-ty': typeof CongTyRoute
   '/connect': typeof ConnectRoute
   '/convert': typeof ConvertRoute
   '/create': typeof CreateRoute
@@ -238,10 +260,12 @@ export interface FileRoutesByTo {
   '/market': typeof MarketRoute
   '/nation': typeof NationRoute
   '/news': typeof NewsRoute
+  '/nha-tro': typeof NhaTroRoute
   '/novel': typeof NovelRoute
   '/pick': typeof PickRoute
   '/platform': typeof PlatformRoute
   '/portfolio': typeof PortfolioRoute
+  '/san-airdrop': typeof SanAirdropRoute
   '/stocks': typeof StocksRoute
   '/toolai': typeof ToolaiRoute
   '/trade': typeof TradeRoute
@@ -255,6 +279,7 @@ export interface FileRoutesById {
   '/chat': typeof ChatRoute
   '/chua': typeof ChuaRoute
   '/coin': typeof CoinRoute
+  '/cong-ty': typeof CongTyRoute
   '/connect': typeof ConnectRoute
   '/convert': typeof ConvertRoute
   '/create': typeof CreateRoute
@@ -270,10 +295,12 @@ export interface FileRoutesById {
   '/market': typeof MarketRoute
   '/nation': typeof NationRoute
   '/news': typeof NewsRoute
+  '/nha-tro': typeof NhaTroRoute
   '/novel': typeof NovelRoute
   '/pick': typeof PickRoute
   '/platform': typeof PlatformRoute
   '/portfolio': typeof PortfolioRoute
+  '/san-airdrop': typeof SanAirdropRoute
   '/stocks': typeof StocksRoute
   '/toolai': typeof ToolaiRoute
   '/trade': typeof TradeRoute
@@ -288,6 +315,7 @@ export interface FileRouteTypes {
     | '/chat'
     | '/chua'
     | '/coin'
+    | '/cong-ty'
     | '/connect'
     | '/convert'
     | '/create'
@@ -303,10 +331,12 @@ export interface FileRouteTypes {
     | '/market'
     | '/nation'
     | '/news'
+    | '/nha-tro'
     | '/novel'
     | '/pick'
     | '/platform'
     | '/portfolio'
+    | '/san-airdrop'
     | '/stocks'
     | '/toolai'
     | '/trade'
@@ -319,6 +349,7 @@ export interface FileRouteTypes {
     | '/chat'
     | '/chua'
     | '/coin'
+    | '/cong-ty'
     | '/connect'
     | '/convert'
     | '/create'
@@ -334,10 +365,12 @@ export interface FileRouteTypes {
     | '/market'
     | '/nation'
     | '/news'
+    | '/nha-tro'
     | '/novel'
     | '/pick'
     | '/platform'
     | '/portfolio'
+    | '/san-airdrop'
     | '/stocks'
     | '/toolai'
     | '/trade'
@@ -350,6 +383,7 @@ export interface FileRouteTypes {
     | '/chat'
     | '/chua'
     | '/coin'
+    | '/cong-ty'
     | '/connect'
     | '/convert'
     | '/create'
@@ -365,10 +399,12 @@ export interface FileRouteTypes {
     | '/market'
     | '/nation'
     | '/news'
+    | '/nha-tro'
     | '/novel'
     | '/pick'
     | '/platform'
     | '/portfolio'
+    | '/san-airdrop'
     | '/stocks'
     | '/toolai'
     | '/trade'
@@ -382,6 +418,7 @@ export interface RootRouteChildren {
   ChatRoute: typeof ChatRoute
   ChuaRoute: typeof ChuaRoute
   CoinRoute: typeof CoinRoute
+  CongTyRoute: typeof CongTyRoute
   ConnectRoute: typeof ConnectRoute
   ConvertRoute: typeof ConvertRoute
   CreateRoute: typeof CreateRoute
@@ -397,10 +434,12 @@ export interface RootRouteChildren {
   MarketRoute: typeof MarketRoute
   NationRoute: typeof NationRoute
   NewsRoute: typeof NewsRoute
+  NhaTroRoute: typeof NhaTroRoute
   NovelRoute: typeof NovelRoute
   PickRoute: typeof PickRoute
   PlatformRoute: typeof PlatformRoute
   PortfolioRoute: typeof PortfolioRoute
+  SanAirdropRoute: typeof SanAirdropRoute
   StocksRoute: typeof StocksRoute
   ToolaiRoute: typeof ToolaiRoute
   TradeRoute: typeof TradeRoute
@@ -449,6 +488,13 @@ declare module '@tanstack/react-router' {
       path: '/coin'
       fullPath: '/coin'
       preLoaderRoute: typeof CoinRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cong-ty': {
+      id: '/cong-ty'
+      path: '/cong-ty'
+      fullPath: '/cong-ty'
+      preLoaderRoute: typeof CongTyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/connect': {
@@ -556,6 +602,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NewsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/nha-tro': {
+      id: '/nha-tro'
+      path: '/nha-tro'
+      fullPath: '/nha-tro'
+      preLoaderRoute: typeof NhaTroRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/novel': {
       id: '/novel'
       path: '/novel'
@@ -582,6 +635,13 @@ declare module '@tanstack/react-router' {
       path: '/portfolio'
       fullPath: '/portfolio'
       preLoaderRoute: typeof PortfolioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/san-airdrop': {
+      id: '/san-airdrop'
+      path: '/san-airdrop'
+      fullPath: '/san-airdrop'
+      preLoaderRoute: typeof SanAirdropRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/stocks': {
@@ -622,6 +682,7 @@ const rootRouteChildren: RootRouteChildren = {
   ChatRoute: ChatRoute,
   ChuaRoute: ChuaRoute,
   CoinRoute: CoinRoute,
+  CongTyRoute: CongTyRoute,
   ConnectRoute: ConnectRoute,
   ConvertRoute: ConvertRoute,
   CreateRoute: CreateRoute,
@@ -637,10 +698,12 @@ const rootRouteChildren: RootRouteChildren = {
   MarketRoute: MarketRoute,
   NationRoute: NationRoute,
   NewsRoute: NewsRoute,
+  NhaTroRoute: NhaTroRoute,
   NovelRoute: NovelRoute,
   PickRoute: PickRoute,
   PlatformRoute: PlatformRoute,
   PortfolioRoute: PortfolioRoute,
+  SanAirdropRoute: SanAirdropRoute,
   StocksRoute: StocksRoute,
   ToolaiRoute: ToolaiRoute,
   TradeRoute: TradeRoute,

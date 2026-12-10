@@ -1,9 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { EmbedPage } from "@/components/embed-page";
 
-const URL = "https://mocbut.grok.me";
+const URL = "https://trucbut.vercel.app/#sach-pmau-overview";
 
-export const Route = createFileRoute("/novel")({ component: NovelPage });
+export const Route = createFileRoute("/novel")({ component: Page });
 
-function NovelPage() {
-  return <iframe title="Viết tiểu thuyết" src={URL} className="h-[calc(100dvh-8rem)] w-full rounded-xl border border-border bg-bg" />;
+function Page() {
+  return <EmbedPage title="Viết tiểu thuyết" src={URL} />;
 }

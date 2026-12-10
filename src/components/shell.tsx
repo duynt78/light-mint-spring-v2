@@ -1,8 +1,10 @@
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import {
   BookOpen,
+  Briefcase,
   Building2,
   Clapperboard,
+  Coins,
   Compass,
   Dices,
   ExternalLink,
@@ -14,6 +16,7 @@ import {
   Gamepad2,
   Gift,
   Globe,
+  House,
   Landmark,
   Layers,
   LayoutGrid,
@@ -58,7 +61,10 @@ const GROUPS = [
   },
   {
     title: "Web3",
-    items: [{ to: "/connect", label: "Kết nối ví", icon: Link2 }],
+    items: [
+      { to: "/connect", label: "Kết nối ví", icon: Link2 },
+      { to: "/san-airdrop", label: "Săn airdrop", icon: Coins },
+    ],
   },
   {
     title: "Khám phá",
@@ -69,6 +75,7 @@ const GROUPS = [
       { to: "/directory", label: "Directory", icon: FolderTree },
       { to: "/nation", label: "Nation", icon: Flag },
       { to: "/novel", label: "Viết tiểu thuyết", icon: PenLine },
+      { to: "/cong-ty", label: "Quản lí công ty", icon: Briefcase },
     ],
   },
   {
@@ -78,6 +85,7 @@ const GROUPS = [
       { to: "/ketnoi", label: "Trồng cây nhớ người", icon: Share2 },
       { to: "/chua", label: "Đi Chùa", icon: Flower2 },
       { to: "/pick", label: "Chọn số", icon: Dices },
+      { to: "/nha-tro", label: "Quản lí nhà trọ", icon: House },
       { to: "/convert", label: "Chuyển đổi file", icon: Files },
       { to: "/toolai", label: "Tool AI", icon: WandSparkles },
       { to: "/dunatu", label: "Dunatu", icon: Globe },
