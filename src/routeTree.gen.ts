@@ -19,7 +19,6 @@ import { Route as CongTyRouteImport } from './routes/cong-ty'
 import { Route as ConnectRouteImport } from './routes/connect'
 import { Route as ConvertRouteImport } from './routes/convert'
 import { Route as CreateRouteImport } from './routes/create'
-import { Route as DirectoryRouteImport } from './routes/directory'
 import { Route as DunatuRouteImport } from './routes/dunatu'
 import { Route as EstateRouteImport } from './routes/estate'
 import { Route as GamesRouteImport } from './routes/games'
@@ -37,6 +36,7 @@ import { Route as PickRouteImport } from './routes/pick'
 import { Route as PlatformRouteImport } from './routes/platform'
 import { Route as PortfolioRouteImport } from './routes/portfolio'
 import { Route as SanAirdropRouteImport } from './routes/san-airdrop'
+import { Route as SatosiRouteImport } from './routes/satosi'
 import { Route as StocksRouteImport } from './routes/stocks'
 import { Route as TongHopRouteImport } from './routes/tong-hop'
 import { Route as ToolaiRouteImport } from './routes/toolai'
@@ -91,11 +91,6 @@ const ConvertRoute = ConvertRouteImport.update({
 const CreateRoute = CreateRouteImport.update({
   id: '/create',
   path: '/create',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DirectoryRoute = DirectoryRouteImport.update({
-  id: '/directory',
-  path: '/directory',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DunatuRoute = DunatuRouteImport.update({
@@ -183,6 +178,11 @@ const SanAirdropRoute = SanAirdropRouteImport.update({
   path: '/san-airdrop',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SatosiRoute = SatosiRouteImport.update({
+  id: '/satosi',
+  path: '/satosi',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const StocksRoute = StocksRouteImport.update({
   id: '/stocks',
   path: '/stocks',
@@ -220,7 +220,6 @@ export interface FileRoutesByFullPath {
   '/connect': typeof ConnectRoute
   '/convert': typeof ConvertRoute
   '/create': typeof CreateRoute
-  '/directory': typeof DirectoryRoute
   '/dunatu': typeof DunatuRoute
   '/estate': typeof EstateRoute
   '/games': typeof GamesRoute
@@ -238,6 +237,7 @@ export interface FileRoutesByFullPath {
   '/platform': typeof PlatformRoute
   '/portfolio': typeof PortfolioRoute
   '/san-airdrop': typeof SanAirdropRoute
+  '/satosi': typeof SatosiRoute
   '/stocks': typeof StocksRoute
   '/tong-hop': typeof TongHopRoute
   '/toolai': typeof ToolaiRoute
@@ -255,7 +255,6 @@ export interface FileRoutesByTo {
   '/connect': typeof ConnectRoute
   '/convert': typeof ConvertRoute
   '/create': typeof CreateRoute
-  '/directory': typeof DirectoryRoute
   '/dunatu': typeof DunatuRoute
   '/estate': typeof EstateRoute
   '/games': typeof GamesRoute
@@ -273,6 +272,7 @@ export interface FileRoutesByTo {
   '/platform': typeof PlatformRoute
   '/portfolio': typeof PortfolioRoute
   '/san-airdrop': typeof SanAirdropRoute
+  '/satosi': typeof SatosiRoute
   '/stocks': typeof StocksRoute
   '/tong-hop': typeof TongHopRoute
   '/toolai': typeof ToolaiRoute
@@ -291,7 +291,6 @@ export interface FileRoutesById {
   '/connect': typeof ConnectRoute
   '/convert': typeof ConvertRoute
   '/create': typeof CreateRoute
-  '/directory': typeof DirectoryRoute
   '/dunatu': typeof DunatuRoute
   '/estate': typeof EstateRoute
   '/games': typeof GamesRoute
@@ -309,6 +308,7 @@ export interface FileRoutesById {
   '/platform': typeof PlatformRoute
   '/portfolio': typeof PortfolioRoute
   '/san-airdrop': typeof SanAirdropRoute
+  '/satosi': typeof SatosiRoute
   '/stocks': typeof StocksRoute
   '/tong-hop': typeof TongHopRoute
   '/toolai': typeof ToolaiRoute
@@ -328,7 +328,6 @@ export interface FileRouteTypes {
     | '/connect'
     | '/convert'
     | '/create'
-    | '/directory'
     | '/dunatu'
     | '/estate'
     | '/games'
@@ -346,6 +345,7 @@ export interface FileRouteTypes {
     | '/platform'
     | '/portfolio'
     | '/san-airdrop'
+    | '/satosi'
     | '/stocks'
     | '/tong-hop'
     | '/toolai'
@@ -363,7 +363,6 @@ export interface FileRouteTypes {
     | '/connect'
     | '/convert'
     | '/create'
-    | '/directory'
     | '/dunatu'
     | '/estate'
     | '/games'
@@ -381,6 +380,7 @@ export interface FileRouteTypes {
     | '/platform'
     | '/portfolio'
     | '/san-airdrop'
+    | '/satosi'
     | '/stocks'
     | '/tong-hop'
     | '/toolai'
@@ -398,7 +398,6 @@ export interface FileRouteTypes {
     | '/connect'
     | '/convert'
     | '/create'
-    | '/directory'
     | '/dunatu'
     | '/estate'
     | '/games'
@@ -416,6 +415,7 @@ export interface FileRouteTypes {
     | '/platform'
     | '/portfolio'
     | '/san-airdrop'
+    | '/satosi'
     | '/stocks'
     | '/tong-hop'
     | '/toolai'
@@ -434,7 +434,6 @@ export interface RootRouteChildren {
   ConnectRoute: typeof ConnectRoute
   ConvertRoute: typeof ConvertRoute
   CreateRoute: typeof CreateRoute
-  DirectoryRoute: typeof DirectoryRoute
   DunatuRoute: typeof DunatuRoute
   EstateRoute: typeof EstateRoute
   GamesRoute: typeof GamesRoute
@@ -452,6 +451,7 @@ export interface RootRouteChildren {
   PlatformRoute: typeof PlatformRoute
   PortfolioRoute: typeof PortfolioRoute
   SanAirdropRoute: typeof SanAirdropRoute
+  SatosiRoute: typeof SatosiRoute
   StocksRoute: typeof StocksRoute
   TongHopRoute: typeof TongHopRoute
   ToolaiRoute: typeof ToolaiRoute
@@ -529,13 +529,6 @@ declare module '@tanstack/react-router' {
       path: '/create'
       fullPath: '/create'
       preLoaderRoute: typeof CreateRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/directory': {
-      id: '/directory'
-      path: '/directory'
-      fullPath: '/directory'
-      preLoaderRoute: typeof DirectoryRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dunatu': {
@@ -657,6 +650,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SanAirdropRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/satosi': {
+      id: '/satosi'
+      path: '/satosi'
+      fullPath: '/satosi'
+      preLoaderRoute: typeof SatosiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/stocks': {
       id: '/stocks'
       path: '/stocks'
@@ -706,7 +706,6 @@ const rootRouteChildren: RootRouteChildren = {
   ConnectRoute: ConnectRoute,
   ConvertRoute: ConvertRoute,
   CreateRoute: CreateRoute,
-  DirectoryRoute: DirectoryRoute,
   DunatuRoute: DunatuRoute,
   EstateRoute: EstateRoute,
   GamesRoute: GamesRoute,
@@ -724,6 +723,7 @@ const rootRouteChildren: RootRouteChildren = {
   PlatformRoute: PlatformRoute,
   PortfolioRoute: PortfolioRoute,
   SanAirdropRoute: SanAirdropRoute,
+  SatosiRoute: SatosiRoute,
   StocksRoute: StocksRoute,
   TongHopRoute: TongHopRoute,
   ToolaiRoute: ToolaiRoute,

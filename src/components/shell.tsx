@@ -1,5 +1,6 @@
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import {
+  Bitcoin,
   BookOpen,
   Boxes,
   Briefcase,
@@ -13,7 +14,6 @@ import {
   Flag,
   FlaskConical,
   Flower2,
-  FolderTree,
   Gamepad2,
   Gift,
   Globe,
@@ -73,7 +73,7 @@ const GROUPS = [
       { to: "/airdrops", label: "Airdrops", icon: Gift },
       { to: "/games", label: "Game", icon: Gamepad2 },
       { to: "/khogon", label: "Khogon", icon: Compass },
-      { to: "/directory", label: "Directory", icon: FolderTree },
+      { to: "/satosi", label: "Satosi", icon: Bitcoin },
       { to: "/nation", label: "Nation", icon: Flag },
       { to: "/novel", label: "Viết tiểu thuyết", icon: PenLine },
       { to: "/cong-ty", label: "Quản lí công ty", icon: Briefcase },

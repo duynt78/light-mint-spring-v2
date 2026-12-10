@@ -17,7 +17,7 @@ const ITEMS = [
   { to: "/airdrops", label: "Airdrops", hue: 78 },
   { to: "/games", label: "Game", hue: 128 },
   { to: "/khogon", label: "Khogon", hue: 42 },
-  { to: "/directory", label: "Directory", hue: 200 },
+  { to: "/satosi", label: "Satosi", hue: 200 },
   { to: "/nation", label: "Nation", hue: 18 },
   { to: "/novel", label: "Viết tiểu thuyết", hue: 330 },
   { to: "/cong-ty", label: "Quản lí công ty", hue: 222 },
