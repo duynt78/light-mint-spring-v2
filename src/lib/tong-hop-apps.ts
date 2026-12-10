@@ -1,4 +1,4 @@
-/** Apps listed in Khám phá → Tổng hợp. Each one is the owner's own web app, shown in an iframe. */
+/** Apps listed in Khám phá → Tổng hợp, each shown in an iframe. Mostly the owner's own web apps, plus a few outside sites such as Kho mở. */
 export type HubApp = { slug: string; title: string; url: string };
 
 export const HUB_APPS: readonly HubApp[] = [
@@ -26,6 +26,7 @@ export const HUB_APPS: readonly HubApp[] = [
   { slug: "puzzle", title: "Puzzle", url: "https://bitcoin-puzzle-solver1.vercel.app" },
   { slug: "check-key", title: "Check key", url: "https://test-gilt-five-13.vercel.app" },
   { slug: "trade-vang", title: "Trade vàng", url: "https://duyhutrade.vercel.app" },
+  { slug: "kho-mo", title: "Kho mở", url: "https://khomo.info.vn/" },
 ];
 
 export function hostOf(url: string): string {
