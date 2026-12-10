@@ -27,6 +27,7 @@ export const HUB_APPS: readonly HubApp[] = [
   { slug: "check-key", title: "Check key", url: "https://test-gilt-five-13.vercel.app" },
   { slug: "trade-vang", title: "Trade vàng", url: "https://duyhutrade.vercel.app" },
   { slug: "kho-mo", title: "Kho mở", url: "https://khomo.info.vn/" },
+  { slug: "app-th", title: "App TH", url: "https://kit.camie.vn/" },
 ];
 
 export function hostOf(url: string): string {
