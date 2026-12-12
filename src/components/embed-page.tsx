@@ -1,9 +1,11 @@
+import type { ReactNode } from "react";
+
 /**
  * Full-height embed of another web app (one of the owner's own Vercel pages), with a
  * link to open it full screen — handy on phones and for pages that need wallet
  * extensions, which usually do not work inside an iframe.
  */
-export function EmbedPage({ title, src }: { title: string; src: string }) {
+export function EmbedPage({ title, src, children }: { title: string; src: string; children?: ReactNode }) {
   return (
     <div>
       <div className="mb-2 flex items-center justify-between gap-2">
@@ -17,6 +19,7 @@ export function EmbedPage({ title, src }: { title: string; src: string }) {
           Mở toàn màn hình
         </a>
       </div>
+      {children}
       <iframe
         title={title}
         src={src}
