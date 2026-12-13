@@ -19,6 +19,7 @@ import { Route as CongTyRouteImport } from './routes/cong-ty'
 import { Route as ConnectRouteImport } from './routes/connect'
 import { Route as ConvertRouteImport } from './routes/convert'
 import { Route as CreateRouteImport } from './routes/create'
+import { Route as CryptodutunaRouteImport } from './routes/cryptodutuna'
 import { Route as DunatuRouteImport } from './routes/dunatu'
 import { Route as EstateRouteImport } from './routes/estate'
 import { Route as GamesRouteImport } from './routes/games'
@@ -91,6 +92,11 @@ const ConvertRoute = ConvertRouteImport.update({
 const CreateRoute = CreateRouteImport.update({
   id: '/create',
   path: '/create',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CryptodutunaRoute = CryptodutunaRouteImport.update({
+  id: '/cryptodutuna',
+  path: '/cryptodutuna',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DunatuRoute = DunatuRouteImport.update({
@@ -220,6 +226,7 @@ export interface FileRoutesByFullPath {
   '/connect': typeof ConnectRoute
   '/convert': typeof ConvertRoute
   '/create': typeof CreateRoute
+  '/cryptodutuna': typeof CryptodutunaRoute
   '/dunatu': typeof DunatuRoute
   '/estate': typeof EstateRoute
   '/games': typeof GamesRoute
@@ -255,6 +262,7 @@ export interface FileRoutesByTo {
   '/connect': typeof ConnectRoute
   '/convert': typeof ConvertRoute
   '/create': typeof CreateRoute
+  '/cryptodutuna': typeof CryptodutunaRoute
   '/dunatu': typeof DunatuRoute
   '/estate': typeof EstateRoute
   '/games': typeof GamesRoute
@@ -291,6 +299,7 @@ export interface FileRoutesById {
   '/connect': typeof ConnectRoute
   '/convert': typeof ConvertRoute
   '/create': typeof CreateRoute
+  '/cryptodutuna': typeof CryptodutunaRoute
   '/dunatu': typeof DunatuRoute
   '/estate': typeof EstateRoute
   '/games': typeof GamesRoute
@@ -328,6 +337,7 @@ export interface FileRouteTypes {
     | '/connect'
     | '/convert'
     | '/create'
+    | '/cryptodutuna'
     | '/dunatu'
     | '/estate'
     | '/games'
@@ -363,6 +373,7 @@ export interface FileRouteTypes {
     | '/connect'
     | '/convert'
     | '/create'
+    | '/cryptodutuna'
     | '/dunatu'
     | '/estate'
     | '/games'
@@ -398,6 +409,7 @@ export interface FileRouteTypes {
     | '/connect'
     | '/convert'
     | '/create'
+    | '/cryptodutuna'
     | '/dunatu'
     | '/estate'
     | '/games'
@@ -434,6 +446,7 @@ export interface RootRouteChildren {
   ConnectRoute: typeof ConnectRoute
   ConvertRoute: typeof ConvertRoute
   CreateRoute: typeof CreateRoute
+  CryptodutunaRoute: typeof CryptodutunaRoute
   DunatuRoute: typeof DunatuRoute
   EstateRoute: typeof EstateRoute
   GamesRoute: typeof GamesRoute
@@ -529,6 +542,13 @@ declare module '@tanstack/react-router' {
       path: '/create'
       fullPath: '/create'
       preLoaderRoute: typeof CreateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cryptodutuna': {
+      id: '/cryptodutuna'
+      path: '/cryptodutuna'
+      fullPath: '/cryptodutuna'
+      preLoaderRoute: typeof CryptodutunaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dunatu': {
@@ -706,6 +726,7 @@ const rootRouteChildren: RootRouteChildren = {
   ConnectRoute: ConnectRoute,
   ConvertRoute: ConvertRoute,
   CreateRoute: CreateRoute,
+  CryptodutunaRoute: CryptodutunaRoute,
   DunatuRoute: DunatuRoute,
   EstateRoute: EstateRoute,
   GamesRoute: GamesRoute,
