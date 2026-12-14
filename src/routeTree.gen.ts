@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AirdropsRouteImport } from './routes/airdrops'
+import { Route as ArchiveRouteImport } from './routes/archive'
 import { Route as BotRouteImport } from './routes/bot'
 import { Route as ChatRouteImport } from './routes/chat'
 import { Route as ChuaRouteImport } from './routes/chua'
@@ -52,6 +53,11 @@ const IndexRoute = IndexRouteImport.update({
 const AirdropsRoute = AirdropsRouteImport.update({
   id: '/airdrops',
   path: '/airdrops',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArchiveRoute = ArchiveRouteImport.update({
+  id: '/archive',
+  path: '/archive',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BotRoute = BotRouteImport.update({
@@ -218,6 +224,7 @@ const TuviRoute = TuviRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/airdrops': typeof AirdropsRoute
+  '/archive': typeof ArchiveRoute
   '/bot': typeof BotRoute
   '/chat': typeof ChatRoute
   '/chua': typeof ChuaRoute
@@ -254,6 +261,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/airdrops': typeof AirdropsRoute
+  '/archive': typeof ArchiveRoute
   '/bot': typeof BotRoute
   '/chat': typeof ChatRoute
   '/chua': typeof ChuaRoute
@@ -291,6 +299,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/airdrops': typeof AirdropsRoute
+  '/archive': typeof ArchiveRoute
   '/bot': typeof BotRoute
   '/chat': typeof ChatRoute
   '/chua': typeof ChuaRoute
@@ -329,6 +338,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/airdrops'
+    | '/archive'
     | '/bot'
     | '/chat'
     | '/chua'
@@ -365,6 +375,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/airdrops'
+    | '/archive'
     | '/bot'
     | '/chat'
     | '/chua'
@@ -401,6 +412,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/airdrops'
+    | '/archive'
     | '/bot'
     | '/chat'
     | '/chua'
@@ -438,6 +450,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AirdropsRoute: typeof AirdropsRoute
+  ArchiveRoute: typeof ArchiveRoute
   BotRoute: typeof BotRoute
   ChatRoute: typeof ChatRoute
   ChuaRoute: typeof ChuaRoute
@@ -486,6 +499,13 @@ declare module '@tanstack/react-router' {
       path: '/airdrops'
       fullPath: '/airdrops'
       preLoaderRoute: typeof AirdropsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/archive': {
+      id: '/archive'
+      path: '/archive'
+      fullPath: '/archive'
+      preLoaderRoute: typeof ArchiveRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/bot': {
@@ -718,6 +738,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AirdropsRoute: AirdropsRoute,
+  ArchiveRoute: ArchiveRoute,
   BotRoute: BotRoute,
   ChatRoute: ChatRoute,
   ChuaRoute: ChuaRoute,

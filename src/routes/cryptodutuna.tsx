@@ -1,10 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { EmbedPage } from "@/components/embed-page";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
-const URL = "https://cryptographytube.com";
-
-export const Route = createFileRoute("/cryptodutuna")({ component: Page });
-
-function Page() {
-  return <EmbedPage title="cryptodutuna" src={URL} />;
-}
+// This tab was renamed to archive (Khogon → cryptodutuna → archive); keep old links working.
+export const Route = createFileRoute("/cryptodutuna")({
+  beforeLoad: () => {
+    throw redirect({ to: "/archive", replace: true });
+  },
+});
