@@ -14,6 +14,8 @@ import { PassGate } from "@/components/pass-gate";
 
 export const Route = createFileRoute("/learn")({ component: ResearchPage });
 
+const TOOLHEX2_URL = "https://bitcoin-tool-dechex.vercel.app";
+
 const TABS = [
   { id: "study", label: "Học tập" },
   { id: "code", label: "Code" },
@@ -26,6 +28,7 @@ const TABS = [
   { id: "discuss", label: "Thảo luận" },
   { id: "sosanh", label: "sosanh" },
   { id: "toolhex", label: "Toolhex" },
+  { id: "toolhex2", label: "toolhex2" },
 ] as const;
 
 type Tab = (typeof TABS)[number]["id"];
@@ -73,6 +76,21 @@ function ResearchPage() {
           </PassGate>
         ) : null}
         {tab === "toolhex" ? <StudyToolhex /> : null}
+        {tab === "toolhex2" ? (
+          <div>
+            <div className="mb-2 flex justify-end">
+              <a
+                href={TOOLHEX2_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex h-9 items-center rounded-md border border-border px-3 text-xs"
+              >
+                Mở toàn màn hình
+              </a>
+            </div>
+            <iframe title="toolhex2" src={TOOLHEX2_URL} className="h-[calc(100dvh-12rem)] w-full rounded-xl border border-border bg-bg" />
+          </div>
+        ) : null}
       </div>
     </div>
   );
