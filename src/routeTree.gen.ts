@@ -33,6 +33,7 @@ import { Route as MarketRouteImport } from './routes/market'
 import { Route as NationRouteImport } from './routes/nation'
 import { Route as NewsRouteImport } from './routes/news'
 import { Route as NhaTroRouteImport } from './routes/nha-tro'
+import { Route as NotNhacRouteImport } from './routes/not-nhac'
 import { Route as NovelRouteImport } from './routes/novel'
 import { Route as PickRouteImport } from './routes/pick'
 import { Route as PlatformRouteImport } from './routes/platform'
@@ -44,6 +45,7 @@ import { Route as TongHopRouteImport } from './routes/tong-hop'
 import { Route as ToolaiRouteImport } from './routes/toolai'
 import { Route as TradeRouteImport } from './routes/trade'
 import { Route as TuviRouteImport } from './routes/tuvi'
+import { Route as VideoToMp3RouteImport } from './routes/video-to-mp3'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -165,6 +167,11 @@ const NhaTroRoute = NhaTroRouteImport.update({
   path: '/nha-tro',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NotNhacRoute = NotNhacRouteImport.update({
+  id: '/not-nhac',
+  path: '/not-nhac',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const NovelRoute = NovelRouteImport.update({
   id: '/novel',
   path: '/novel',
@@ -220,6 +227,11 @@ const TuviRoute = TuviRouteImport.update({
   path: '/tuvi',
   getParentRoute: () => rootRouteImport,
 } as any)
+const VideoToMp3Route = VideoToMp3RouteImport.update({
+  id: '/video-to-mp3',
+  path: '/video-to-mp3',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -246,6 +258,7 @@ export interface FileRoutesByFullPath {
   '/nation': typeof NationRoute
   '/news': typeof NewsRoute
   '/nha-tro': typeof NhaTroRoute
+  '/not-nhac': typeof NotNhacRoute
   '/novel': typeof NovelRoute
   '/pick': typeof PickRoute
   '/platform': typeof PlatformRoute
@@ -257,6 +270,7 @@ export interface FileRoutesByFullPath {
   '/toolai': typeof ToolaiRoute
   '/trade': typeof TradeRoute
   '/tuvi': typeof TuviRoute
+  '/video-to-mp3': typeof VideoToMp3Route
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -283,6 +297,7 @@ export interface FileRoutesByTo {
   '/nation': typeof NationRoute
   '/news': typeof NewsRoute
   '/nha-tro': typeof NhaTroRoute
+  '/not-nhac': typeof NotNhacRoute
   '/novel': typeof NovelRoute
   '/pick': typeof PickRoute
   '/platform': typeof PlatformRoute
@@ -294,6 +309,7 @@ export interface FileRoutesByTo {
   '/toolai': typeof ToolaiRoute
   '/trade': typeof TradeRoute
   '/tuvi': typeof TuviRoute
+  '/video-to-mp3': typeof VideoToMp3Route
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -321,6 +337,7 @@ export interface FileRoutesById {
   '/nation': typeof NationRoute
   '/news': typeof NewsRoute
   '/nha-tro': typeof NhaTroRoute
+  '/not-nhac': typeof NotNhacRoute
   '/novel': typeof NovelRoute
   '/pick': typeof PickRoute
   '/platform': typeof PlatformRoute
@@ -332,6 +349,7 @@ export interface FileRoutesById {
   '/toolai': typeof ToolaiRoute
   '/trade': typeof TradeRoute
   '/tuvi': typeof TuviRoute
+  '/video-to-mp3': typeof VideoToMp3Route
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -360,6 +378,7 @@ export interface FileRouteTypes {
     | '/nation'
     | '/news'
     | '/nha-tro'
+    | '/not-nhac'
     | '/novel'
     | '/pick'
     | '/platform'
@@ -371,6 +390,7 @@ export interface FileRouteTypes {
     | '/toolai'
     | '/trade'
     | '/tuvi'
+    | '/video-to-mp3'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -397,6 +417,7 @@ export interface FileRouteTypes {
     | '/nation'
     | '/news'
     | '/nha-tro'
+    | '/not-nhac'
     | '/novel'
     | '/pick'
     | '/platform'
@@ -408,6 +429,7 @@ export interface FileRouteTypes {
     | '/toolai'
     | '/trade'
     | '/tuvi'
+    | '/video-to-mp3'
   id:
     | '__root__'
     | '/'
@@ -434,6 +456,7 @@ export interface FileRouteTypes {
     | '/nation'
     | '/news'
     | '/nha-tro'
+    | '/not-nhac'
     | '/novel'
     | '/pick'
     | '/platform'
@@ -445,6 +468,7 @@ export interface FileRouteTypes {
     | '/toolai'
     | '/trade'
     | '/tuvi'
+    | '/video-to-mp3'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -472,6 +496,7 @@ export interface RootRouteChildren {
   NationRoute: typeof NationRoute
   NewsRoute: typeof NewsRoute
   NhaTroRoute: typeof NhaTroRoute
+  NotNhacRoute: typeof NotNhacRoute
   NovelRoute: typeof NovelRoute
   PickRoute: typeof PickRoute
   PlatformRoute: typeof PlatformRoute
@@ -483,6 +508,7 @@ export interface RootRouteChildren {
   ToolaiRoute: typeof ToolaiRoute
   TradeRoute: typeof TradeRoute
   TuviRoute: typeof TuviRoute
+  VideoToMp3Route: typeof VideoToMp3Route
 }
 
 declare module '@tanstack/react-router' {
@@ -655,6 +681,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NhaTroRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/not-nhac': {
+      id: '/not-nhac'
+      path: '/not-nhac'
+      fullPath: '/not-nhac'
+      preLoaderRoute: typeof NotNhacRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/novel': {
       id: '/novel'
       path: '/novel'
@@ -732,6 +765,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TuviRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/video-to-mp3': {
+      id: '/video-to-mp3'
+      path: '/video-to-mp3'
+      fullPath: '/video-to-mp3'
+      preLoaderRoute: typeof VideoToMp3RouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -760,6 +800,7 @@ const rootRouteChildren: RootRouteChildren = {
   NationRoute: NationRoute,
   NewsRoute: NewsRoute,
   NhaTroRoute: NhaTroRoute,
+  NotNhacRoute: NotNhacRoute,
   NovelRoute: NovelRoute,
   PickRoute: PickRoute,
   PlatformRoute: PlatformRoute,
@@ -771,6 +812,7 @@ const rootRouteChildren: RootRouteChildren = {
   ToolaiRoute: ToolaiRoute,
   TradeRoute: TradeRoute,
   TuviRoute: TuviRoute,
+  VideoToMp3Route: VideoToMp3Route,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

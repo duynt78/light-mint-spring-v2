@@ -30,6 +30,8 @@ const ITEMS = [
   { to: "/convert", label: "Chuyển đổi file", hue: 168 },
   { to: "/toolai", label: "Tool AI", hue: 268 },
   { to: "/dunatu", label: "Dunatu", hue: 140 },
+  { to: "/not-nhac", label: "Nốt nhạc", hue: 18 },
+  { to: "/video-to-mp3", label: "Video to mp3", hue: 350 },
   { to: "/chat", label: "Chat AI", hue: 348 },
 ] as const;
 
