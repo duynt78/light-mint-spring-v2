@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { DriveBackup } from "@/components/drive-backup";
 import { EmbedPage } from "@/components/embed-page";
 
-const URL = "https://trucbut.vercel.app/#sach-pmau-overview";
+const URL = "https://trutbut2.vercel.app";
 
 export const Route = createFileRoute("/novel")({ component: Page });
 
