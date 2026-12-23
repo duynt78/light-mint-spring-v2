@@ -28,6 +28,8 @@ export const HUB_APPS: readonly HubApp[] = [
   { slug: "trade-vang", title: "Trade vàng", url: "https://duyhutrade.vercel.app" },
   { slug: "kho-mo", title: "Kho mở", url: "https://khomo.info.vn/" },
   { slug: "app-th", title: "App TH", url: "https://kit.camie.vn/" },
+  { slug: "ai-tool", title: "AI tool", url: "https://dutuna-ai-tools.duynt78.workers.dev" },
+  { slug: "xuong-karaoke", title: "Xưởng karaoke", url: "https://xuong-karaoke.vercel.app" },
 ];
 
 export function hostOf(url: string): string {
